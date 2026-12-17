@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.18</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.18 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+ {
+  "size": "hero",
+  "source": "Washington Post (via The Daily Star)",
+  "title": "전직 연구원들 \"오픈AI·앤트로픽, 경쟁 탓에 안전 뒷전\"",
+  "summary": "4개 주 법무장관이 낸 소송에서 전직 오픈AI·앤트로픽 연구원들이 회사가 경쟁에 밀리지 않으려고 안전 절차를 느슨하게 했다고 선서 진술했습니다. 전 오픈AI 연구원 재스민 왕은 외부 모델 테스트 기간이 며칠로 줄었고 출시팀이 자체적으로 안전성 승인을 했다고 밝혔습니다.",
+  "url": "https://www.thedailystar.net/news/technology/news/former-openai-and-anthropic-researchers-say-safety-was-bent-keep-pace-rivals-4363361",
+  "tag": "안전"
+ },
+ {
+  "size": "wide",
+  "source": "Axios",
+  "title": "시민단체, 법원에 '프런티어 AI 동결' 요청",
+  "summary": "퍼블릭 시티즌 등 시민단체가 캘리포니아 법원에 앤트로픽·구글·메타·오픈AI·스페이스X의 미공개 고성능 모델 개발·배포를 막는 가처분을 신청했습니다. 지난달 공개된 모델보다 강력한 모델을 금지하고 AI 연구 자동화도 멈추라는 내용입니다.",
+  "url": "https://www.axios.com/2026/12/17/california-court-ai-freeze-injunction",
+  "tag": "규제"
+ },
+ {
+  "size": "wide",
+  "source": "CNBC",
+  "title": "러트닉, 엔비디아 칩 밀반출 청문회서 진땀",
+  "summary": "하워드 러트닉 상무장관이 상원 청문회에서 3시간 넘게 엔비디아 AI 칩의 중국 유입 경위를 추궁받았습니다. 그는 싱가포르 업체 메가스피드 임원이 '곧' 기소될 것이라면서도 젠슨 황 CEO는 밀반출을 몰랐을 것이라고 말했습니다.",
+  "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html",
+  "tag": "칩"
+ },
+ {
+  "source": "Wall Street Journal (via Techmeme)",
+  "title": "AI 얼굴인식 오류로 16명 이상 억울한 체포",
+  "summary": "미국에서 경찰의 AI 얼굴인식 오판으로 최소 16명이 잘못 체포됐다고 형사사법 단체들이 집계했습니다. 플로리다에서는 93% 유사도 판정만으로 300마일 넘게 떨어져 있던 남성이 체포돼 ACLU와 소송 중입니다.",
+  "url": "https://www.techmeme.com/261217/p30",
+  "tag": "사람"
+ },
+ {
+  "source": "Wall Street Journal (via Newsmax)",
+  "title": "AI 일자리 감소, 해고 아닌 '조용한 채용 동결'",
+  "summary": "대기업들이 AI 도입 후 해고보다 빈자리를 채우지 않는 방식으로 인력을 줄이고 있다고 WSJ가 보도했습니다. 서비스나우는 9,500명 증원 대신 약 2만9천 명을 유지했고, 메타는 공고 6천 건을 취소했습니다.",
+  "url": "https://www.newsmax.com/us/artificial-intelligence-labor-market-hiring/2026/12/16/id/1279735/",
+  "tag": "고용"
+ },
+ {
+  "source": "Bloomberg (via Quartz)",
+  "title": "엔비디아 \"허깅페이스 중립성 지키겠다\"",
+  "summary": "엔비디아가 129억 달러 규모 허깅페이스 인수에 대한 법무부 반독점 검토 속에 플랫폼 중립성 유지를 약속했습니다. 법무부는 이번 인수가 AI 모델 유통의 핵심 통로를 엔비디아에 넘기는지 살피고 있습니다.",
+  "url": "https://qz.com/nvidia-hugging-face-neutrality-huang-scrutiny-121726",
+  "tag": "돈"
+ },
+ {
+  "source": "Reuters (via CNBC)",
+  "title": "트럼프 \"시진핑과 AI 안전장치 논의\"",
+  "summary": "트럼프 대통령은 G20 직후 시진핑 주석과의 만찬에서 AI 가드레일을 논의했으며 시 주석이 '뭔가 할 의향이 있다'고 로이터에 말했습니다. 다만 양국이 공동으로 할지 따로 할지는 아직 정하지 않았습니다.",
+  "url": "https://www.cnbc.com/2026/12/16/trump-tells-reuters-that-he-and-xi-discussed-ai-guardrails.html",
+  "tag": "외교"
+ },
+ {
+  "source": "MIT Technology Review",
+  "title": "미국인 72% \"AI 너무 빨리 발전\"",
+  "summary": "퓨리서치센터의 12월 조사에서 미국인 72%가 AI 발전 속도가 지나치게 빠르다고 답했습니다. 캘리포니아에서는 AI의 재귀적 자기개선을 제한하는 SB 27 법안도 발의됐습니다.",
+  "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+  "tag": "여론"
+ },
+ {
+  "source": "AFP (via France 24)",
+  "title": "EU, 틱톡에 '중독 알고리즘' 과징금 19억 유로",
+  "summary": "EU 집행위원회가 디지털서비스법(DSA) 사상 최대인 19억1천만 유로를 틱톡에 부과하고 자동재생 기본값 해제를 명령했습니다. 틱톡은 역내 이용자 1억8,900만 명에 대한 설계 위험을 평가하지 않았다는 판단이며, 회사는 항소할 방침입니다.",
+  "url": "https://www.france24.com/en/europe/20261217-eu-fines-tiktok-record-1-9-billion-euros-over-harmful-addictive-design",
+  "tag": "플랫폼"
+ },
+ {
+  "source": "TechCrunch",
+  "title": "메타, 30초 영상 만드는 'Muse 2' 공개",
+  "summary": "메타 초지능연구소가 소리까지 입힌 최대 30초 영상을 만드는 Muse Video 2와 Muse Image 2를 공개했습니다. 인스타그램·왓츠앱·광고 도구에 적용되며 API 가격은 이미지당 0.01달러부터입니다.",
+  "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+  "tag": "문화"
+ }
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
