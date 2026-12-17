@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.17</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.17 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size":"hero","source":"The New York Times","tag":"규제","title":"구글, 10억 달러 내고 학교에 'AI 없는 검색' 허용","summary":"구글이 아동 개인정보 보호법 위반 혐의에 대한 FTC 합의금으로 10억 달러를 냅니다. 학생들이 부모 동의 없이 제미나이에 접근했다는 의혹 때문이며, 앞으로 학교는 AI 기능을 끈 채 구글 검색을 쓸 수 있습니다.","url":"https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html"},
+{"size":"wide","source":"The New York Times","tag":"소송","title":"미국 주정부들, AI 기업을 '초위험 활동'으로 제소","summary":"뉴멕시코주 등 4개 주가 오픈AI·앤트로픽·구글·메타·스페이스X를 상대로 소송을 냈습니다. AI를 핵무기에 빗대며 독립적인 안전 감독과 피해 책임을 법원에 요구했습니다.","url":"https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html"},
+{"size":"wide","source":"Financial Times","tag":"반도체","title":"앤트로픽, 엔비디아 칩 170억 달러어치 구매 임박","summary":"아폴로·블랙스톤·골드만삭스가 돈을 대는 구조로, 엔비디아가 추진하는 5000억 달러 칩 금융 계획의 첫 거래입니다. 앤트로픽 주가는 3주 만에 약 60% 올랐습니다.","url":"https://www.ft.com/content/37126882-07b0-4905-be2b-3f07de47f34e"},
+{"source":"Financial Times","tag":"금융","title":"연준 부의장, AI 붐이 금융안정 위협 경고","summary":"연준의 금융감독 담당 부의장이 데이터센터 건설 뒤에 있는 불투명한 자금 조달을 위험 요인으로 꼽았습니다.","url":"https://www.ft.com/content/23ab4256-96d2-4321-b0ef-de661412e14e"},
+{"source":"BBC","tag":"정책","title":"MS·아마존, 트럼프 AI 안전 협약 합류","summary":"두 회사가 내부 안전팀 운영과 외부 감사를 약속하는 백악관 자율 협약에 참여해 참여 기업은 8곳이 됐습니다. 브래드 스미스 MS 사장은 업계가 사이버 공격에 시달리고 있다고 말했습니다.","url":"https://www.bbc.co.uk/news/articles/cq98xxl48wy6o"},
+{"source":"Reuters (via MIT Tech Review)","tag":"수출통제","title":"엔비디아, 수출 허용된 칩도 중국 출하 중단","summary":"엔비디아가 미국 규정상 팔 수 있는 4개 제품의 중국 출하를 멈추겠다고 고객사에 알렸습니다. 이유와 기간은 밝히지 않았습니다.","url":"https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones/"},
+{"source":"Washington Post","tag":"저작권","title":"뉴욕타임스, 구글에 AI용 기사 사용권","summary":"뉴욕타임스가 구글 AI 제품 전반에 자사 기사를 쓰도록 하는 다년 계약을 맺었습니다. 오픈AI 등과는 저작권 소송을 이어가는 중입니다.","url":"https://www.washingtonpost.com/business/2026/12/15/new-york-times-signs-deal-let-google-use-its-content-ai-products/"},
+{"source":"Reuters","tag":"외교","title":"트럼프, G20서 국제 AI 감독 거부","summary":"트럼프 대통령이 국제 공동 AI 감독에 반대하면서, 미국의 안전장치는 중국이 먼저 움직일 때만 논의하겠다고 밝혔습니다.","url":"https://www.reuters.com/world/us/trump-tells-world-leaders-us-rejects-over-regulation-of-ai-2026-12-15/"},
+{"source":"The Information","tag":"반도체","title":"스페이스X, 브로드컴과 '엔비디아 대안' 칩 개발","summary":"스페이스X가 브로드컴과 자체 AI 칩을 만들고 있으며 2028년 중반 TSMC에서 생산을 시작할 계획입니다.","url":"https://www.theinformation.com/briefings/spacex-working-nvidia-alternative-broadcom"},
+{"source":"Reuters (via Unite AI)","tag":"IPO","title":"IPO 앞둔 오픈AI, 신용한도 확대에 은행들 신중","summary":"상장 전에 은행 신용한도를 늘리려는 오픈AI에 일부 대주단이 난색을 보이고 있습니다. 월가에서 AI 부채를 경계하는 분위기가 커지고 있습니다.","url":"https://www.unite.ai/openais-pre-ipo-revolving-credit-talks-meet-caution-from-some-banks/"}
+]
+;
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
