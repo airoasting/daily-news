@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.20</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.20 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "MarketWatch (via Business Today)", "tag": "증시", "title": "앤트로픽 시총 2조 달러 돌파, 미국 8번째", "summary": "앤트로픽 주가가 18일 12.8% 올라 155.07달러로 마감하며 시가총액이 약 2조 700억 달러가 됐습니다. 종가 기준 2조 달러를 넘은 미국 기업으로는 여덟 번째이며, 21일 나스닥100 편입을 앞두고 메타·브로드컴·TSMC를 제쳤습니다.", "url": "https://www.businesstoday.in/markets/story/anthropic-tops-2-trillion-valuation-ahead-of-nasdaq-100-debut-overtakes-meta-tsmc-574486-2026-12-19"},
+{"size": "wide", "source": "The Wall Street Journal (via The Next Web)", "tag": "보안", "title": "미 대형은행들 \"AI 해킹 배후는 중국\"", "summary": "여러 미국 대형은행이 AI를 이용한 사이버 공격의 상당 부분을 중국 등 국가 세력의 소행으로 내부 평가했습니다. PNC의 빌 뎀책 CEO는 \"죽을 만큼 두렵다\"고 말했고, 중국 대사관은 해킹을 지지하지 않는다고 밝혔습니다.", "url": "https://thenextweb.com/news/ai-cyberattacks-us-banks-china-state-actors-wsj"},
+{"size": "wide", "source": "Bloomberg (via Energy Connects)", "tag": "전력", "title": "아마존, 비스트라 원전에 소형 원자로 12기", "summary": "아마존이 펜실베이니아주 비버밸리 원전 부지에 X-에너지의 Xe-100 소형모듈원자로 12기, 최대 960MW를 짓는 사업에 투자할 계획입니다. 기존 원자로 2기(약 1.8GW)의 전력을 20년간 사들이는 계약도 추진합니다.", "url": "https://www.energyconnects.com/news/utilities/2026/december/amazon-plans-to-back-vistra-nuclear-project-in-pennsylvania/"},
+{"source": "Financial Times (via Futu News)", "tag": "투자", "title": "미국 개인 투자자 자산 34%가 AI 주식", "summary": "JP모건체이스 연구소가 약 45만 개 계좌를 분석한 결과 개인 포트폴리오의 평균 34%가 AI 관련 42개 종목에 묶여 있었습니다. 18~29세는 39%, 60세 이상은 25%였습니다.", "url": "https://news.futunn.com/en/post/1007754797/us-retail-investors-exposure-to-ai-stocks-rises-to-more"},
+{"source": "The Wall Street Journal (via MLQ.ai)", "tag": "사람", "title": "오픈AI, 안전팀을 다시 마크 첸 아래로", "summary": "오픈AI가 7월 조직개편을 되돌려 최고연구책임자 마크 첸이 안전팀을 다시 직접 맡습니다. 안전 책임자 사치 자인이 첸에게 보고하며, 그동안 팀을 이끈 미아 글레이즈는 정렬·사후학습 조직을 계속 맡습니다.", "url": "https://mlq.ai/news/openai-reverses-summer-safety-reorg-as-cro-mark-chen-retakes-direct-oversight/"},
+{"source": "NPR", "tag": "안전", "title": "내부고발자 \"FAA의 AI 항로 도구 위험\"", "summary": "FAA 교통관리 전문가 마이클 레젠트가 AI 항로 추천 도구 SMART가 관제사들을 혼란에 빠뜨린다는 서한을 의회에 보냈습니다. FAA는 6월 에어스페이스 인텔리전스와 8억 7500만 달러, 12년 계약을 맺었습니다.", "url": "https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk"},
+{"source": "Yahoo Finance", "tag": "모델", "title": "구글, 더 빠르고 싼 '제미나이 헬륨' 출시", "summary": "구글이 18일 제미나이 헬륨을 전 세계에 내놨습니다. 출력 토큰을 40% 덜 쓰고도 하이드로젠의 최고 점수와 같다는 것이 구글의 설명이며, 가격은 100만 토큰당 입력 1.5달러, 출력 7.5달러입니다.", "url": "https://finance.yahoo.com/technology/article/google-rolls-out-a-faster-cheaper-gemini-model-as-the-ai-race-shifts-to-price-160000046.html"},
+{"source": "Bloomberg", "tag": "공급망", "title": "미 국무부, AI 공급망 경보망에 3000만 달러", "summary": "미 국무부가 AI 공급망 차질을 미리 알리는 시스템 구축에 3000만 달러를 댑니다. 제이컵 헬버그 차관은 2027년 초부터 제안서를 받겠다고 밝혔습니다.", "url": "https://bloomberg.com/news/articles/2026-12-18/us-to-build-platform-to-warn-of-ai-supply-chain-disruptions"},
+{"source": "Bloomberg", "tag": "소송", "title": "머스크 xAI, 그록 딥페이크 소송 합의 임박", "summary": "xAI와 애슐리 세인트 클레어가 그록이 동의 없이 자신의 성적 이미지를 만들었다는 소송의 합의를 마무리하고 있습니다. 양측 변호인은 법원에 절차를 2주간 멈춰 달라고 요청했습니다.", "url": "https://bloomberg.com/news/articles/2026-12-18/musk-ashley-st-clair-finalizing-settlement-in-grok-nudity-suit"},
+{"source": "Bloomberg (via Business Standard)", "tag": "외교", "title": "트럼프 \"미·중 AI 공동 안전장치 어려워\"", "summary": "트럼프 대통령은 시진핑 주석과 만난 뒤 상호 안전장치의 가능성은 있지만 실현될지 의심스럽다고 말했습니다. 중국이 따르지 않는데 미국만 규제하면 몇 달 안에 AI 경쟁에서 2위로 밀린다고 주장했습니다.", "url": "https://www.business-standard.com/amp/world-news/trump-downplays-prospects-of-us-china-adopting-joint-ai-guardrails-126121800092_1.html"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
