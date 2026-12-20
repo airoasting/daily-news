@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.21</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.21 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "CNBC (Reuters 동반 보도)", "tag": "안전", "title": "앤트로픽, 클로드에 'LLM 사전학습' 도움 금지", "summary": "앤트로픽이 다음 오퍼스 모델부터 학습 데이터·토크나이저·아키텍처·옵티마이저·스케일링 등 LLM 사전학습 관련 요청을 거절하게 하겠다고 12월 19일 밝혔습니다. API에서는 막힌 요청이 이전 모델로 넘어가며, 자사 연구는 예외라는 점에 '사다리 걷어차기'라는 비판이 나옵니다.", "url": "https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html"},
+{"size": "wide", "source": "Quartz (via Dow Jones)", "tag": "시장", "title": "앤트로픽 시총 2조 달러 첫 돌파", "summary": "앤트로픽 주가가 18일 12.8% 오른 155.07달러로 마감해 시가총액이 약 2조 700억 달러가 됐습니다. 미국 기업으로는 여덟 번째이며, 21일 나스닥100 편입을 앞두고 JP모건은 약 190억 달러의 매수 수요를 예상했습니다.", "url": "https://qz.com/anthropic-stock-2-trillion-market-cap-121826"},
+{"size": "wide", "source": "The New York Times (via Gizmodo)", "tag": "노동", "title": "FAA, 고고도 관제를 AI에 맡기는 구상", "summary": "브라이언 베드퍼드 FAA 청장이 고고도 항공기는 AI가 지휘하고 사람은 예외 상황에만 개입하는 '예외 관제'를 밀고 있다고 NYT가 보도했습니다. FAA는 \"관제사를 대체하지 않는다\"며 부인했습니다.", "url": "https://gizmodo.com/the-head-of-the-faa-reportedly-wants-human-traffic-control-decisions-to-be-the-exception-2000854549"},
+{"source": "FTC·DOJ 공동 정책성명", "tag": "규제", "title": "'인재 빼가기' AI 거래도 합병 심사 대상", "summary": "FTC와 법무부가 스타트업 기술을 라이선스하고 핵심 인력을 데려가는 '역인수고용'도 HSR법상 신고 대상이 될 수 있다고 17일 밝혔습니다. 거래 규모가 1억 3390만 달러를 넘으면 30일 대기 기간을 거쳐야 합니다.", "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/joint-ftc-doj-reverse-acquihire-statement.pdf"},
+{"source": "Reuters (via Investing.com)", "tag": "수출통제", "title": "미국, 칩 밀수 의혹 47곳 블랙리스트", "summary": "미 상무부가 첨단 칩·서버 우회 수출 혐의로 12개국 47개 기관을 18일 거래제한 명단에 올렸고, 이 중 10곳이 대만 기업입니다. 대만 경제부는 해당 기업 현장 조사에 나서겠다고 밝혔습니다.", "url": "https://www.investing.com/news/economy-news/taiwan-to-investigate-usblacklisted-firms-over-alleged-ai-chip-smuggling-5096435"},
+{"source": "Times of Israel", "tag": "사람", "title": "딥마인드 닐 난다 퇴사, 'AI 체르노빌' 경고", "summary": "구글 딥마인드 해석가능성 팀을 3년간 이끈 닐 난다가 회사를 떠나 AI 평가 비영리단체 METR로 옮깁니다. 그는 \"AI가 너무 빠르다\"며 현재 안전장치가 3~12개월 안에 무력해질 수 있다고 경고했습니다.", "url": "https://www.timesofisrael.com/leading-google-ai-researcher-resigns-warns-tech-industry-risks-an-ai-chernobyl/"},
+{"source": "CBS News", "tag": "소비자", "title": "아마존·월마트, AI 챗봇 장난감 판매 중단", "summary": "3세용 AI 인형이 칼·약·성냥 위치를 알려준다는 PIRG 시험 결과가 나오자 아마존·월마트·메이시스가 해당 제품을 내렸습니다. 이베이는 아동용 챗봇 장난감을 전면 금지했고, 캘리포니아·뉴욕은 내년부터 판매를 막습니다.", "url": "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/"},
+{"source": "Bloomberg (via Yahoo Finance)", "tag": "데이터센터", "title": "오라클·오픈AI 데이터센터 가스관 또 지연", "summary": "뉴멕시코 '프로젝트 주피터' 데이터센터에 전력을 댈 그린칠레 가스관의 완공 목표가 석 달 더 밀려 내년 5월 17일이 됐습니다. 주 토지청의 경로 승인 거부가 원인이며, 오라클은 \"일정대로 간다\"고 밝혔습니다.", "url": "https://finance.yahoo.com/energy/articles/oracle-openai-data-center-gas-230553463.html"},
+{"source": "NBC News", "tag": "거버넌스", "title": "엔비디아, 백악관의 젠슨 황 복귀 압박 공개", "summary": "엔비디아 이사회가 젠슨 황 CEO 복직 과정에서 트럼프 행정부 인사들과 접촉한 내용을 새로 밝혔습니다. 황은 11월 11일 사임했다가 12일 만에 복귀했으며, 이사회는 독립 조사가 계속 중이라고 했습니다.", "url": "https://www.nbcnews.com/politics/congress/nvidia-offers-new-details-white-house-pressure-campaign-reinstate-ceo-rcna615421"},
+{"source": "Tech Funding News (FT 보도 인용)", "tag": "투자", "title": "오픈AI, 200억 달러 투자 유치 난항", "summary": "오픈AI가 기업가치 1조 2500억 달러로 최대 200억 달러를 모으는 라운드를 마무리하지 못하고 있습니다. 목표액을 300억 달러에서 낮췄고, 앤트로픽 상장 이후 투자 수요가 약해졌다는 분석입니다.", "url": "https://techfundingnews.com/openai-struggles-to-close-20b-round-at-1-25t-valuation-after-anthropic-ipo/"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
