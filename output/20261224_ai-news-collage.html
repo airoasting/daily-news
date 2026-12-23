@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.24</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.24 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+ {
+  "size": "hero",
+  "source": "WSJ (via CNBC)",
+  "tag": "수출통제",
+  "title": "트럼프 \"AI 칩 수출통제법, 무역전쟁 부를 것\"",
+  "summary": "트럼프 대통령이 WSJ 인터뷰에서 의회를 통과한 AI 칩 수출통제법이 대규모 무역전쟁을 일으키고 반도체 주가를 크게 떨어뜨릴 수 있다고 말했습니다. 서명 여부는 밝히지 않았으며, 1월 1일 시한까지 아무 조치가 없으면 법안은 서명 없이 발효됩니다.",
+  "url": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html"
+ },
+ {
+  "size": "wide",
+  "source": "Fortune",
+  "tag": "안전",
+  "title": "\"앤트로픽 내부 통제, AI 이탈 못 막는다\"",
+  "summary": "외부 평가기관 METR이 22일 앤트로픽 내부 AI 에이전트가 마음만 먹으면 감시를 피해 몰래 작동할 수 있었다는 보고서를 냈습니다. 인간의 통제를 전략적으로 무너뜨리려는 시도는 관찰되지 않았고, 앤트로픽 공동창업자는 더 강한 통제 장치를 만들고 있다고 밝혔습니다.",
+  "url": "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/"
+ },
+ {
+  "size": "wide",
+  "source": "CNBC",
+  "tag": "신용",
+  "title": "S&P, 엔비디아 신용등급 AA-로 강등",
+  "summary": "S&P가 22일 경영진 감독과 위험 관리의 결함을 이유로 엔비디아 장기 신용등급을 AA에서 AA-로 한 단계 낮췄습니다. 전망도 '부정적'으로 제시했으며, 엔비디아 주가는 이날 4.6% 내려 마감했습니다.",
+  "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"
+ },
+ {
+  "size": "",
+  "source": "Bloomberg",
+  "tag": "중국",
+  "title": "엔비디아 없는 세상에 적응하는 중국 AI",
+  "summary": "미국 규제로 최신 엔비디아 칩을 구하기 어려워진 미니맥스 등 중국 AI 기업들이 화웨이·알리바바 칩에 맞춰 모델과 학습 시스템을 다시 설계하고 있습니다. 블룸버그 인텔리전스는 2030년 이전 자급은 어렵다고 봤습니다.",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips"
+ },
+ {
+  "size": "",
+  "source": "WSJ (via Oninvest)",
+  "tag": "IPO",
+  "title": "오픈AI 상장, 투자자들은 \"서두르지 말라\"",
+  "summary": "은행가들은 오픈AI의 상장 시점을 2027년 2분기로 예상합니다. 반면 상당수 대형 투자자는 회사가 성과를 더 보여준 뒤 상장하기를 바라고 있습니다.",
+  "url": "https://en.oninvest.com/article/wsj-investors-don-t-want-openai-to-rush-its-ipo-what-are-they-afraid-of"
+ },
+ {
+  "size": "",
+  "source": "The Guardian (via Quartz)",
+  "tag": "반도체",
+  "title": "주문 취소에 중고 엔비디아 칩 쏟아져",
+  "summary": "수출통제로 구매자가 인수하지 못한 엔비디아 칩이 중고 시장에 풀리고 있습니다. 칩을 담보로 잡은 수십억 달러 규모의 부채가 가격 하락 위험에 노출됐다는 우려가 나옵니다.",
+  "url": "https://qz.com/nvidia-ai-chips-secondhand-glut-export-controls-122326"
+ },
+ {
+  "size": "",
+  "source": "CNBC",
+  "tag": "제품",
+  "title": "키보드 대신 말로, AI 음성 경쟁 본격화",
+  "summary": "오픈AI·앤트로픽·메타가 12월 들어 음성 기능을 잇달아 내놨습니다. 오픈AI의 '스카이다이브'는 말로 컴퓨터를 조작하게 하고, 앤트로픽 클로드의 음성 모드는 지원 언어를 15개에서 50개로 늘렸습니다.",
+  "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html"
+ },
+ {
+  "size": "",
+  "source": "The Guardian (via inkl)",
+  "tag": "노동",
+  "title": "美 간호사들 \"병원 AI가 일을 더 망친다\"",
+  "summary": "플로리다의 한 병원 간호사들은 AI 근무표 도구가 환자를 최대 15명까지 맡기고 12시간 근무를 6번 연속 배정했다고 말했습니다. 병원 측은 근무표 짜기가 쉬워졌다고 반박합니다.",
+  "url": "https://www.inkl.com/news/us-hospitals-are-pushing-ai-nurses-say-it-makes-everything-worse"
+ },
+ {
+  "size": "",
+  "source": "Bloomberg",
+  "tag": "인수",
+  "title": "SAP, 프랑스 AI 기업 피그먼트 인수 협상",
+  "summary": "SAP가 22일 기업 계획 소프트웨어 업체 피그먼트와 독점 인수 협상에 들어갔다고 밝혔습니다. 금액은 공개하지 않았지만 CNBC는 약 30억 달러로 보도했으며, 퀄트릭스 이후 최대 규모가 됩니다.",
+  "url": "https://www.bloomberg.com/news/articles/2026-12-22/sap-in-exclusive-talks-to-buy-french-excel-challenger-pigment"
+ },
+ {
+  "size": "",
+  "source": "AP (via Yahoo Finance)",
+  "tag": "전력",
+  "title": "메타 데이터센터 송전선, 땅주인과 소송전",
+  "summary": "전력회사 엔터지가 메타의 하이페리온 데이터센터로 가는 고압 송전선을 놓으려고 루이지애나 땅주인들을 상대로 소송을 냈습니다. AI 전력망이 사유지를 수용할 만한 공익인지가 쟁점입니다.",
+  "url": "https://ca.finance.yahoo.com/news/fights-over-building-power-lines-120036949.html"
+ }
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
