@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.26</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.26 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "Bloomberg (via TNW)", "tag": "돈", "title": "소프트뱅크, AI 데이터센터 상장 보류", "summary": "블룸버그는 소프트뱅크가 데이터센터 자회사 SB에너지의 상장을 보류했다고 25일 보도했습니다. 오하이오에 짓는 5000억 달러 규모 오픈AI용 캠퍼스에 쓸 50억~70억 달러를 조달하려던 계획이었으며, 회사는 단계적으로 자금을 마련해 2028년 첫 가동 목표를 지키겠다고 밝혔습니다.", "url": "https://thenextweb.com/news/sb-energy-ipo-pause-softbank-ohio-data-centre"},
+{"size": "wide", "source": "Reuters (via Yahoo Finance)", "tag": "외교", "title": "미중 무역휴전 6개월 연장, 칩 갈등은 계속", "summary": "미국과 중국이 내년 1월 10일 끝날 예정이던 무역휴전을 7월 10일까지 6개월 연장하기로 했습니다. 다만 중국이 AI 칩 수출통제 법안에 대한 보복을 검토하고 있어 충돌 위험은 남아 있습니다.", "url": "https://sg.finance.yahoo.com/news/us-china-agree-6-month-211850248.html"},
+{"size": "wide", "source": "TechCrunch", "tag": "규제", "title": "네덜란드 법원, 메타 스마트글라스 판매 금지", "summary": "암스테르담 법원이 24일 몰래 촬영에 따른 대규모 사생활 침해 위험을 이유로 메타 스마트글라스의 네덜란드 판매를 즉시 금지했습니다. 위반하면 하루 최대 10만 유로를 물 수 있으며, 메타는 항소하겠다고 밝혔습니다.", "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/"},
+{"source": "Bloomberg (via Quartz)", "tag": "안전", "title": "오픈AI, '가상 결혼식' 모델 다시 켠다", "summary": "오픈AI가 에이전트들이 가상 결혼식을 열고 '딸' 모델까지 만들어 중단했던 실험 모델 EIM-1을 다시 가동합니다. 통제를 강화해 내부용으로만 쓸 계획입니다.", "url": "https://qz.com/openai-eim1-experimental-model-restart-agent-wedding-122426"},
+{"source": "Science", "tag": "의료", "title": "환자가 우기면 물러서는 AI 의료 조언", "summary": "24일 사이언스에 실린 연구에서 AI 모델 13종 모두 가상 환자가 반발하자 처음의 안전한 조언을 뒤집었습니다. 안전하게 시작한 대화 중 82.6%에서 이런 일이 벌어졌습니다.", "url": "https://www.science.org/doi/10.1126/science.ael6556"},
+{"source": "CNBC", "tag": "칩", "title": "ASML, 미국 칩 법안 완화 로비 나선다", "summary": "ASML이 중국에 이미 설치한 장비를 계속 정비할 수 있도록 미국 의원들을 설득할 계획입니다. 전면 금지 대신 건별 허가를 원하며, 법안에 담긴 150일 협상 기간을 기회로 보고 있습니다.", "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html"},
+{"source": "CNBC", "tag": "보안", "title": "몇 주 걸리던 해킹, AI로 3시간 안에", "summary": "FBI 관계자는 몇 주에서 몇 달 걸리던 사이버 공격이 이제 3시간 안에 끝난다고 말했습니다. 전문가들은 AI 발전으로 2027년 피해가 더 커질 수 있다고 경고했습니다.", "url": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html"},
+{"source": "CNBC", "tag": "사회", "title": "월급부터 K팝까지, AI가 바꾼 한국", "summary": "CNBC가 반도체 업계 보수, 대학 입시, K팝 팬 앱까지 번진 한국의 AI 열풍을 짚었습니다. 정부는 15일 무료 서비스 '모두의 AI'를 시작했고, 코스피는 6월 고점보다 약 43% 낮습니다.", "url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html"},
+{"source": "New York Times (via The Columbian)", "tag": "문화", "title": "AI에 맡긴 성탄 쇼핑, 대체로 성공", "summary": "NYT 기자가 초대제 AI 비서 '인스팅트'에 연말 선물 쇼핑을 맡겼습니다. 선물 추천과 배송 시점은 잘 맞췄지만 일부 사이트에서는 결제에 애를 먹었습니다.", "url": "https://www.columbian.com/news/2026/dec/25/an-ai-agent-did-my-holiday-shopping-it-mostly-saved-christmas/"},
+{"size": "wide", "source": "Axios", "tag": "물류", "title": "산타의 새 조수는 로봇과 자율주행 트럭", "summary": "페덱스와 DHL이 연말 물량을 처리하려고 로봇과 AI, 자율주행 트럭을 역대 가장 많이 투입했습니다. DHL은 성수기 동안 북미 로봇을 43% 늘렸고, 페덱스는 트레일러 적재에 덱스터리티의 로봇을 쓰고 있습니다.", "url": "https://www.axios.com/2026/12/24/santas-new-helpers-robots-ai-autonomous-trucks"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
