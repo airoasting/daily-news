@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.27</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.27 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "FT (via TNW)", "tag": "유통", "title": "아마존, 오픈AI·메타 쇼핑 에이전트에 문 여나", "summary": "파이낸셜타임스는 아마존이 오픈AI·메타의 AI 쇼핑 에이전트를 자사 스토어에 연결하는 방안을 협의 중이라고 25일 보도했습니다. 아마존은 지금 두 회사의 에이전트를 막고 있으며, 메타가 요구하는 고객 데이터 범위와 거래 수수료 가능성을 경계해 협의는 더디게 진행되고 있습니다.", "url": "https://thenextweb.com/news/amazon-ai-agents-talks-meta-openai-shopping-ft"},
+{"size": "wide", "source": "WSJ (via TNW)", "tag": "보안", "title": "북한 해커, 미국 챗봇 4종으로 코인 탈취", "summary": "월스트리트저널은 북한 해커들이 제미나이·챗GPT·클로드·그록을 악성코드 작성과 피해자 분석에 썼다고 보도했습니다. FBI가 '페이스스틸러'로 부르는 이 수법의 피해액은 4억 달러가 넘고, 피해자는 1400명을 웃돕니다.", "url": "https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj"},
+{"size": "wide", "source": "Axios", "tag": "정치", "title": "AI가 쏟아낸 법안에 미 의회 '과부하'", "summary": "하원 행정위원장을 맡을 조 모렐 의원이 법안 작성을 돕는 입법자문실 인력을 크게 늘리겠다고 밝혔습니다. 2025~26년 회기의 법안은 1만3500건을 넘어 2017~18년의 9000건 미만보다 크게 늘었으며, 모렐 의원은 챗봇으로 초안 쓰기가 쉬워진 점을 한 원인으로 꼽았습니다.", "url": "https://www.axios.com/2026/12/26/ai-congress-microsoft-copilot-claude-chatgpt"},
+{"source": "Reuters (via HuffPost)", "tag": "종교", "title": "교황 성탄 메시지 \"AI 위험에 깨어나라\"", "summary": "레오 14세 교황이 25일 성 베드로 광장에 모인 약 2만5000명 앞에서 AI의 도전이 점점 복잡하고 시급해지고 있다고 말했습니다. 전쟁 속에 빨라지는 기술 발전이 \"양심의 각성을 요구한다\"고 강조했습니다.", "url": "https://www.huffpost.com/entry/pope-leo-ai-ukraine-gaza_n_6b2eb9bbe4b0a3316b864772"},
+{"source": "Washington Post", "tag": "사람", "title": "얼굴 빌려준 배우, AI 분신이 스타 됐다", "summary": "배우 코트니 고프니(29)가 뉘앙스랩스에 얼굴과 목소리 사용권을 줬고, 이를 본뜬 AI 아바타 '에마'가 화제가 됐습니다. 에마 영상은 수천만 회 조회됐으며, 고프니는 받은 금액을 밝히지 않았습니다.", "url": "https://www.washingtonpost.com/nation/2026/12/26/she-sold-her-likeness-an-ai-firm-then-watched-her-bot-go-viral/"},
+{"source": "TechCrunch", "tag": "인재", "title": "\"너무 빠르다\" AI 연구자 줄이탈", "summary": "2월 이후 오픈AI·앤트로픽·구글 딥마인드에서 최소 16명의 연구자와 엔지니어가 떠나거나 밀려났습니다. 상당수가 AI 발전이 인간의 통제 능력을 앞지른다고 경고했고, 테크크런치는 이를 '페이스 퀴팅'이라 불렀습니다.", "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"},
+{"source": "AP (via 1News)", "tag": "사기", "title": "AI 미끼 3명, 사기꾼 지갑 51개 찾았다", "summary": "AP와 PBS 프런트라인이 가상 인물 AI 3명을 약 9개월간 운영해 사기꾼을 유인했습니다. 암호화폐 지갑 주소 51개와 텔레그램 의심 계정 144개를 모았으며, 모든 대화는 사람이 감독했습니다.", "url": "https://www.1news.co.nz/2026/12/26/what-happened-when-ai-agents-went-undercover-to-bait-scammers/"},
+{"source": "The Verge (via Android Headlines)", "tag": "저작권", "title": "메타 직원들, AI의 언론사 피해 알았다", "summary": "앙트레프레너 미디어가 메타를 상대로 낸 저작권 소송에서 직원들의 내부 대화가 공개됐습니다. \"우리가 웹사이트를 건너뛰게 만들고 있다\"는 취지의 말이 담겼고, 메타는 공정 이용이라고 주장합니다.", "url": "https://www.androidheadlines.com/2026/12/meta-employees-warned-ai-drain-publisher-traffic.html"},
+{"source": "AP (via PBS)", "tag": "문화", "title": "찰스 3세 \"기술이 인간성 가려선 안 돼\"", "summary": "찰스 3세 국왕이 성탄 연설에서 기술이 우리 안의 \"인간성의 빛\"을 가려서는 안 된다고 말했습니다. 새 기술이 큰 이로움과 큰 해를 함께 가져올 수 있다고 했으며, 하이그로브 자택에서 녹화한 첫 성탄 연설입니다.", "url": "https://www.pbs.org/newshour/world/king-charles-iiis-christmas-speech-calls-for-compassion-in-age-of-rapid-tech-advances"},
+{"size": "wide", "source": "Fortune (기고)", "tag": "규제", "title": "\"개방형 AI, 규제 포획에서 지켜야\"", "summary": "알렉스 버냅 예일대 경영대 교수가 포춘 기고에서 미국 의회의 AI 법안 2건이 폐쇄형 AI 기업에 유리한 독점 구조를 만들 수 있다고 주장했습니다. 개방형 모델이 묶이면 병원·은행·제조업체가 가격 협상에서 쓸 대안이 줄어든다는 논리입니다.", "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
