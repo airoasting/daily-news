@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.28</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.28 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "Wall Street Journal (via TNW)", "tag": "보안", "title": "북한 해커, 미국 AI 챗봇으로 암호화폐 절도", "summary": "북한 해커 조직이 제미나이·챗GPT·클로드·그록을 범행 단계 대부분에 활용했다고 월스트리트저널이 보도했습니다. FBI가 '페이스스틸러' 사건과 연결한 암호화폐 피해액은 4억 달러가 넘으며, 이 가운데 AI가 기여한 몫은 확인되지 않았습니다.", "url": "https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj"},
+{"size": "wide", "source": "Axios (via Stock Analysis)", "tag": "수출통제", "title": "백악관 \"칩 법안, 중국의 대만 공격 부른다\"", "summary": "AI 칩 수출통제 법안이 중국의 대만 공격을 '불가피하게' 만든다는 백악관발 문자가 공화당 의원들에게 전달됐다고 악시오스가 보도했습니다. 이 법안은 하원을 331 대 0으로 통과했고, 트럼프 대통령은 24일 서명하겠다고 말한 바 있습니다.", "url": "https://stockanalysis.com/news/white-house-chip-bill-taiwan-attack-warning/"},
+{"size": "wide", "source": "Bloomberg (via The Edge)", "tag": "반도체", "title": "SK하이닉스, HBM4E 양산 앞당겨 시작", "summary": "SK하이닉스가 8단 32GB HBM4E 양산을 시작했다고 27일 밝혔습니다. 당초 목표는 2027년이었으며, 삼성전자의 양산 목표는 2027년 상반기입니다.", "url": "https://www.theedgesingapore.com/news/semiconductor/ai-memory-race-heats-sk-hynix-starts-hbm4e-output-early"},
+{"source": "Reuters (via Business Recorder)", "tag": "사이버", "title": "AI 해킹에 중국 결제사 50여 곳 뚫려", "summary": "AI를 쓴 해커들이 중국 제3자 결제업체 50여 곳의 정산 계좌에 침입했다고 차이신이 보도했습니다. 한 업체는 수백만 위안을 잃은 것으로 전해졌습니다.", "url": "https://www.brecorder.com/news/40455486/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports"},
+{"source": "New York Times (via Seattle Times)", "tag": "미중 경쟁", "title": "칩 통제로 미중 AI 격차 두 달 더 벌어질 듯", "summary": "뉴욕타임스 분석에 따르면 현재 약 6개월인 미국과 중국의 AI 모델 격차가 새 통제로 8개월 이상으로 벌어질 수 있습니다. 반대로 중국의 칩 자립을 앞당길 수 있다는 지적도 있습니다.", "url": "https://www.seattletimes.com/business/u-s-chip-crackdown-could-buy-time-in-the-ai-race-with-china/"},
+{"size": "wide", "source": "The Intercept", "tag": "데이터센터", "title": "임기 말 관료들, AI 데이터센터 무더기 승인", "summary": "텍사스·조지아·오하이오·앨라배마의 퇴임 예정 관료들이 후임 취임 전에 데이터센터 허가와 감세를 서두르고 있습니다. 11월 지역 주민투표 41건 중 40건에서 유권자들은 데이터센터를 거부하거나 제한했습니다.", "url": "https://theintercept.com/2026/12/26/ai-data-center-permits-tax-breaks/"},
+{"source": "Reuters (via WHBL)", "tag": "경제", "title": "중국 공업이익 둔화, AI 전자업종만 질주", "summary": "중국의 1~11월 공업이익은 14.8% 늘었지만 11월 증가율은 4.9%로 석 달 만에 가장 낮았습니다. 전자업종 이익은 103.1% 뛴 반면 자동차는 28.5% 줄었습니다.", "url": "https://whbl.com/2026/12/26/chinas-industrial-profits-rise-14-8-in-january-november/"},
+{"source": "Washington Post", "tag": "사람", "title": "AI에 얼굴 빌려준 배우, 분신이 화제로", "summary": "캘리포니아 배우 코트니 고프니의 얼굴과 목소리로 만든 AI 아바타 '에마'가 입소문을 탔습니다. 에마는 뉘앙스랩스가 만든 실시간 대화형 아바타입니다.", "url": "https://www.washingtonpost.com/nation/2026/12/26/she-sold-her-likeness-an-ai-firm-then-watched-her-bot-go-viral/"},
+{"source": "NPR", "tag": "저작권", "title": "미 저작권청장, 이제 대통령이 지명", "summary": "최근 통과된 임시 예산안에 저작권청장을 대통령이 지명하고 상원이 인준하는 조항이 담겼습니다. AI 학습과 저작권 논쟁이 한창인 가운데 저작권청이 정치화될 수 있다는 우려가 나옵니다.", "url": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office"},
+{"source": "AFP (via Philstar)", "tag": "문화", "title": "AI 배우 틸리 노우드, 1년 넘게 영화 출연 '0'", "summary": "할리우드의 반발을 부른 AI 배우 틸리 노우드가 공개 1년이 넘도록 영화에 나오지 못했습니다. 전편을 AI로 만드는 주연작 '미스얼라인드'는 2027년 공개 예정입니다.", "url": "https://www.philstar.com/entertainment/2026/12/27/2579398/ai-actor-tilly-norwood-hollywoods-bete-noire-awaits-film-debut"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
