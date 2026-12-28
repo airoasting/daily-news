@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.29</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.29 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "Financial Times (via Yahoo Finance)", "tag": "실적", "title": "오픈AI, 4분기 매출 목표 미달… 석 달 새 135억 달러 소진", "summary": "오픈AI의 매출 성장세가 둔화해 4분기 내부 목표에 못 미쳤고, 최근 분기에만 현금 135억 달러를 썼다고 FT가 보도했습니다. 2027년 상장을 앞둔 가운데 그레그 브록먼 사장은 이용자 확대보다 매출 성장과 효율을 우선하겠다고 직원들에게 말한 것으로 전해졌습니다.", "url": "https://ca.finance.yahoo.com/news/openai-revenue-growth-slows-q4-055012277.html"},
+{"size": "wide", "source": "CNBC", "tag": "수출통제", "title": "트럼프, AI 칩 수출통제법 서명 없이 발효 허용", "summary": "트럼프 대통령이 27일 수출통제현대화법에 서명하지 않되 거부권도 쓰지 않아 그대로 법이 되게 하겠다고 밝혔습니다. 하원을 331 대 0으로 통과한 이 법은 첨단 AI 칩의 중국 수출을 막는 내용으로, 1월 1일 발효될 전망입니다.", "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"},
+{"size": "wide", "source": "Reuters (via Investing.com)", "tag": "반도체", "title": "싱가포르, 엔비디아 칩 불법 이전 혐의로 메가스피드 기소", "summary": "싱가포르 검찰이 28일 메가스피드를 범죄수익 관련 혐의 2건으로 기소했습니다. 약 1억 6100만 달러어치 엔비디아 칩 서버 576대를 불법 이전하려 공모했다는 혐의이며, 회사는 부인하고 있습니다.", "url": "https://www.investing.com/news/stock-market-news/singapore-prosecutors-charge-megaspeed-in-case-linked-to-nvidia-chips-5104264"},
+{"source": "Financial Times (via CNBC)", "tag": "금융", "title": "AI 기업 부도보험 비용 사상 최고", "summary": "주요 AI 기업의 채무불이행에 대비하는 보험 비용이 기록적 수준으로 올랐다고 FT가 27일 보도했습니다. 28일 코어위브 주가는 약 5% 떨어졌습니다.", "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html"},
+{"source": "Reuters (via WHTC)", "tag": "보안", "title": "AI 해킹에 중국 결제사 50여 곳 뚫려", "summary": "AI를 활용한 해커들이 중국 결제업체 50여 곳의 정산 계좌에 침입했다고 로이터가 차이신을 인용해 전했습니다. 침입은 24일 밤에 일어났고 한 업체는 수백만 위안을 잃었습니다.", "url": "https://whtc.com/2026/12/27/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports/"},
+{"source": "Reuters (via The Star)", "tag": "메모리", "title": "SK하이닉스, HBM4E 생산 시작", "summary": "SK하이닉스가 차세대 AI 메모리 HBM4E 8단 제품 생산에 들어가며 삼성전자의 추격에 맞섰습니다. 옴디아는 대량 출하보다 고객사 샘플 공급용으로 보인다고 분석했습니다.", "url": "https://www.thestar.com.my/tech/tech-news/2026/12/27/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies"},
+{"source": "Nikkei Asia", "tag": "중국", "title": "딥시크·문샷, 화웨이 칩으로 엔비디아 의존 줄인다", "summary": "중국 AI 기업들이 화웨이 반도체 활용을 넓히고 있습니다. 딥시크는 V4.1 플래시를 엔비디아와 화웨이 어센드 칩으로 함께 학습시켰다고 밝혔습니다.", "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/china-s-deepseek-moonshot-ai-adopt-huawei-chips-to-cut-nvidia-reliance"},
+{"source": "AP (via Local 10)", "tag": "규제", "title": "새해 미국 주 AI 규제법 줄줄이 시행", "summary": "1월 1일부터 일리노이·뉴욕주는 대형 AI 개발사에 대규모 피해를 막을 안전 절차를 요구합니다. 캘리포니아주는 챗봇이 든 장난감 판매를 4년간 금지합니다.", "url": "https://www.local10.com/news/national/2026/12/28/new-ai-guardrails-and-pet-custody-disputes-top-a-list-of-new-laws-taking-effect-in-us-states/"},
+{"source": "TIME", "tag": "문화", "title": "타임, 2026년 AI 예측 5가지 자체 채점", "summary": "AI 동반자 관계가 폭발적으로 늘 것이라는 예측은 D+에 그쳤습니다. AI 쇼핑은 B-로, 미국 소매 사이트의 AI 유입이 393% 늘었지만 구매 비중은 여전히 작았습니다.", "url": "https://time.com/article/2026/12/28/grading-2026-ai-predictions/"},
+{"size": "wide", "source": "Axios", "tag": "일자리", "title": "직장인 관심, AI 실직보다 '누가 책임지나'", "summary": "더노우 분석에서 AI의 사무직 대체를 다룬 온라인 대화는 2분기보다 3분기에 47.4% 줄었습니다. AI 에이전트 실패의 책임을 다룬 대화는 40.6% 늘었습니다.", "url": "https://www.axios.com/2026/12/26/ai-worker-sentiment-agent-responsibility"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
