@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2026.12.30</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2026.12.30 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "Reuters (via Investing.com)", "tag": "보안", "title": "구글 제미나이 모델 2종 코드, 해커가 빼갔다", "summary": "구글은 해커가 12월 24~25일 클라우드 테스트 환경에 침입해 '제미나이 4 하이드로겐'과 '카본'의 코드를 복사해 갔다고 29일 밝혔습니다. 직원 인증 정보와 관련된 취약점이 쓰였고 고객 데이터 접근 흔적은 없다고 했으며, 모델 가중치까지 유출됐는지는 공개하지 않았습니다.", "url": "https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129"},
+{"size": "wide", "source": "Axios", "tag": "정치", "title": "머스크·올트먼·저커버그, 2월 9일 의회 선다", "summary": "다리오 아모데이와 순다르 피차이까지 AI 기업 수장 5명이 하원 에너지상무위원회 청문회에서 AI 안전을 두고 증언합니다. 차기 위원장인 프랭크 펄론 의원이 밝힌 일정입니다.", "url": "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing"},
+{"size": "wide", "source": "Axios", "tag": "프라이버시", "title": "클로드 앱 속 숨은 추적 도구에 이용자 반발", "summary": "앤트로픽이 클로드 데스크톱 앱에 기기 정보와 앱 내 키 입력·클릭 활동을 살피는 모듈 '엄버 핀치'를 알리지 않고 넣은 사실이 드러나 구독 취소가 이어졌습니다. 회사는 계정 도용·재판매를 잡으려고 개인 계정 10% 미만에 한 시험이었다며 도구를 제거했습니다.", "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool"},
+{"source": "Reuters (via Investing.com)", "tag": "결산", "title": "2026년 AI, 경고와 반대에도 질주", "summary": "로이터는 올해 AI가 더 똑똑해지고 돈도 더 벌었지만 통제는 더 어려워졌다고 결산했습니다. 퓨리서치 조사에서 AI가 환경을 해칠 것이라는 응답은 2024년 25%에서 52%로 늘었습니다.", "url": "https://www.investing.com/news/stock-market-news/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centers-5105857"},
+{"source": "Reuters (via MarketScreener)", "tag": "증시", "title": "AI 불안에 금리 상승, 뉴욕증시 약세", "summary": "29일 장중 뉴욕증시가 AI 투자 우려와 국채 금리 상승에 밀렸습니다. 10년물 금리는 한때 5.105%까지 올랐고 알파벳과 마이크론, 엔비디아가 함께 내렸습니다.", "url": "https://www.marketscreener.com/news/wall-st-eases-as-ai-worries-rising-yields-spur-caution-ce7959d8dd8df524"},
+{"source": "Bloomberg (via CRE Daily)", "tag": "금융", "title": "투자자 40% \"AI 인프라 너무 비싸다\"", "summary": "블룸버그가 시장 참여자 110명에게 물은 결과 40%가 AI 인프라는 어떤 형태로든 투자하기에 너무 비싸다고 답했습니다. 3분의 1은 2027년 사모대출에서 가장 위험한 분야로 이를 꼽았습니다.", "url": "https://www.credaily.com/briefs/ai-data-center-deals-are-too-pricey-for-40-of-investors/"},
+{"source": "South China Morning Post", "tag": "반도체", "title": "텐센트, 중국산 AI 칩 2028년까지 확보 추진", "summary": "텐센트가 올해 1~11월 중국 엔플레임의 칩과 서비스를 3억 2200만 달러어치 샀습니다. 2028년까지 이어질 공급 계약안은 1월 12일 엔플레임 주주총회 표결을 앞두고 있습니다.", "url": "https://www.scmp.com/tech/tech-trends/article/3379566/tencent-buys-us322m-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs"},
+{"source": "TechCrunch", "tag": "투자", "title": "엔비디아가 돈 댄 AI 스타트업 총정리", "summary": "테크크런치가 2023년 이후 엔비디아의 주요 스타트업 투자를 정리했습니다. 이달에는 코딩 에이전트 '데빈' 개발사의 30억 달러 투자 유치에 참여했으며, 이 회사 가치는 780억 달러로 평가됐습니다.", "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/"},
+{"source": "AFP (via France 24)", "tag": "문화", "title": "할리우드, AI 배우를 조금씩 받아들인다", "summary": "지난해 숨진 발 킬머를 유족 동의로 되살린 영화 '애즈 딥 애즈 더 그레이브'가 본보기로 거론됩니다. 배우조합은 올해 스튜디오들과 AI 보호 조항이 담긴 계약을 맺었습니다.", "url": "https://www.france24.com/en/live-news/20261228-hollywood-inches-towards-acceptance-of-ai"},
+{"size": "wide", "source": "Bloomberg", "tag": "제품", "title": "구글 랩스, 제미나이로 히트작 만들기 특명", "summary": "AI 기술을 매력적인 소비자 제품으로 바꾸는 속도에서 경쟁사에 뒤진 구글이 사내 조직 '랩스'에 기대를 걸고 있습니다. 가족용 AI 비서 'CC'는 10명이 안 되는 팀이 만들고 있으며 미국 일부 이용자에게 대기자 방식으로 제공됩니다.", "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
