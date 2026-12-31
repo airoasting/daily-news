@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2027.01.01</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2027.01.01 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "Bloomberg (via Yahoo Finance)", "tag": "수출통제", "title": "미국 칩 수출통제법 곧 발효, 중국은 '단계적 보복' 전망", "summary": "트럼프 대통령이 서명하지 않고도 막지 않기로 하면서, 첨단 AI 칩의 중국 수출을 막는 법이 1월 2일 법률로 확정될 예정입니다. 중국 정부 자문역들은 베이징이 우선 경고와 작은 조치로 대응하고, 핵심 광물 통제 같은 큰 카드는 아껴둘 것으로 내다봤습니다.", "url": "https://finance.yahoo.com/technology/ai/articles/china-set-start-measured-retaliation-120000855.html"},
+{"size": "wide", "source": "Reuters (via WHBL)", "tag": "보안", "title": "앤트로픽도 해킹 시도 받아… CEO \"속도보다 보안\"", "summary": "로이터는 소식통을 인용해, 구글 제미나이 코드가 도난당한 무렵 앤트로픽도 침입 시도를 받았지만 피해는 없었다고 보도했습니다. 다리오 아모데이 CEO는 모델 개발이 늦어지더라도 업계가 보안 투자를 크게 늘려야 한다고 말했습니다.", "url": "https://whbl.com/2026/12/30/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/"},
+{"size": "wide", "source": "Bloomberg", "tag": "전력", "title": "엑셀에너지, 데이터센터에 20년 전력 공급", "summary": "미국 전력회사 엑셀에너지가 이름을 밝히지 않은 대형 클라우드 기업과 20년 계약을 맺고 약 80억 달러를 투자합니다. 자체 발전 3GW와 외부 구매 1.4GW를 확보할 계획입니다.", "url": "https://www.bloomberg.com/news/articles/2026-12-31/xcel-strikes-20-year-deal-to-power-data-center-for-hyperscaler"},
+{"source": "Axios", "tag": "암호", "title": "NSA, AI가 찾은 암호 취약점 경고", "summary": "NSA 등 미국 5개 기관이 AI가 이끈 수학적 발견으로 DSA 등 일부 공개키 암호가 위험해졌다고 경고했습니다. 앤트로픽과 오픈AI 연구진이 미공개 모델을 시험하다 약점을 찾았습니다.", "url": "https://www.axios.com/2026/12/31/nsa-cryptography-algorithms-ai-threats"},
+{"source": "Bloomberg", "tag": "경쟁", "title": "머스크 \"스페이스X, 클로드 다시 쓴다\"", "summary": "클로드 답변으로 그록을 훈련했다는 뉴욕타임스 보도 뒤, 머스크가 스페이스X의 앤트로픽 모델 접근이 복구됐다고 밝혔습니다. 그는 앤트로픽이 아니라 자신이 사용을 잠시 끊었던 것이라고 주장했습니다.", "url": "https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt"},
+{"source": "WSJ (via Reuters·WHTC)", "tag": "투자", "title": "미 항공청, AI 스타트업 지분 10% 확보 길", "summary": "미 연방항공청(FAA)이 항공 교통 관리용 AI를 만드는 에어스페이스 인텔리전스의 지분을 최대 10%까지 살 수 있는 계약을 마무리했습니다. 이 회사는 9월에 기업가치 30억 달러를 인정받았습니다.", "url": "https://whtc.com/2026/12/31/faa-finalizes-deal-for-potential-10-stake-in-ai-startup-air-space-intelligence-wsj-reports/"},
+{"source": "Reuters (via TechTimes)", "tag": "반도체", "title": "구글 AI 칩, 올해 엔비디아 물량 따라잡나", "summary": "구글이 2027년 자체 AI 칩(TPU) 생산량이 엔비디아 AI 칩과 비슷해질 것으로 본다고 로이터가 소식통 2명을 인용해 보도했습니다. 다만 칩 하나의 성능은 엔비디아 차세대 제품이 훨씬 높습니다.", "url": "https://www.techtimes.com/articles/333174/20261230/google-expects-2027-tpu-output-match-nvidia-rubin-chip-lists-nearly-triple-training-peak.htm"},
+{"source": "Reuters (via The Star)", "tag": "반도체", "title": "SK하이닉스, ASML 장비 69억 달러 구매", "summary": "SK하이닉스가 AI 메모리 수요에 맞춰 ASML의 심자외선(DUV) 노광장비를 69억 달러어치 사들입니다. 장비는 2028년 말까지 차례로 들어옵니다.", "url": "https://www.thestar.com.my/tech/tech-news/2026/12/30/south-korea039s-sk-hynix-to-acquire-duv-scanners-from-asml-for-69-billion"},
+{"source": "Wall Street Journal", "tag": "소비", "title": "AI 에이전트, 자동차 값 대신 흥정한다", "summary": "구매자를 대신해 딜러와 협상하는 AI 에이전트가 차값을 깎아내며 기존 판매 관행을 흔들고 있습니다. 카에지(CarEdge) 같은 업체가 이런 서비스를 팔고 있습니다.", "url": "https://x.com/WSJ/status/2138225232594813409"},
+{"source": "Semafor", "tag": "반도체", "title": "오픈AI, 자체 칩 공장 가능성 열어둬", "summary": "오픈AI의 리처드 호 하드웨어 부사장이 세마포 인터뷰에서 언젠가 반도체 공장을 직접 지을 가능성을 배제하지 않았습니다. 다만 확정된 계획이나 일정은 없습니다.", "url": "https://www.semafor.com/article/12/30/2026/openais-chip-guru-considers-going-full-vertical"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
