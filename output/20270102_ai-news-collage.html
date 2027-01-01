@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 뉴스 콜라주 · 2027.01.02</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif+KR:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece0; --ink:#1b1712; --red:#c8321f; --muted:#6b6255; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2622; background-image:radial-gradient(#3a342e 1px, transparent 1px); background-size:14px 14px;
+         font-family:'Noto Serif KR', serif; color:var(--ink); padding:40px 24px 80px; }
+  header { max-width:1200px; margin:0 auto 36px; text-align:center; color:var(--paper); }
+  header .kicker { font-family:'Special Elite', monospace; letter-spacing:.3em; font-size:13px; color:#d9c9a8; }
+  header h1 { font-family:'Playfair Display', serif; font-weight:900; font-size:clamp(40px,7vw,88px); line-height:1; margin:10px 0; }
+  header h1 em { color:var(--red); font-style:italic; }
+  header .date { font-family:'Special Elite', monospace; font-size:14px; border-top:1px solid #d9c9a8; border-bottom:1px solid #d9c9a8; display:inline-block; padding:6px 18px; }
+  .board { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-flow:dense; gap:22px; }
+  .card { position:relative; background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.45);
+          transition:transform .25s ease, box-shadow .25s; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:rotate(0deg) scale(1.03) !important; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.6); }
+  .card::before { content:""; position:absolute; top:-11px; left:50%; width:84px; height:22px; margin-left:-42px;
+          background:rgba(240,220,150,.75); transform:rotate(-3deg); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .card.hero { grid-column:span 2; grid-row:span 2; padding:34px 32px; }
+  .card.wide { grid-column:span 2; }
+  .card.dark { background:var(--ink); color:var(--paper); }
+  .card.dark .src { color:#e6a090; } .card.dark p { color:#d8cfbf; }
+  .card.red { background:var(--red); color:#fff; } .card.red .src, .card.red p { color:#ffe9e2; }
+  .card.cream { background:#fffaf0; }
+  .card.lined { background-image:repeating-linear-gradient(transparent 0 27px, #d9cdb8 27px 28px); }
+  .num { font-family:'Playfair Display', serif; font-weight:900; font-size:44px; line-height:.9; color:var(--red); opacity:.9; }
+  .card.red .num { color:#fff; }
+  .hero .num { font-size:96px; }
+  .src { font-family:'Special Elite', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin:8px 0 6px; }
+  h2 { font-weight:900; font-size:20px; line-height:1.3; margin-bottom:10px; word-break:keep-all; }
+  .hero h2 { font-size:36px; }
+  p { font-size:14px; line-height:1.65; color:#3b352c; word-break:keep-all; }
+  .hero p { font-size:17px; }
+  .tag { display:inline-block; margin-top:12px; font-family:'Special Elite', monospace; font-size:11px; border:1px solid currentColor; padding:2px 8px; border-radius:2px; opacity:.75; }
+  footer { max-width:1200px; margin:40px auto 0; color:#a89c88; font-size:12px; font-family:'Special Elite', monospace; text-align:center; }
+  @media (max-width:900px){ .board{grid-template-columns:repeat(2,1fr);} .card.hero{grid-column:span 2;grid-row:auto;} }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} .card.hero,.card.wide{grid-column:auto;} .hero h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">TOP-TIER PRESS · DAILY CUT</div>
+  <h1>The <em>AI</em> Clippings</h1>
+  <div class="date">2027.01.02 · 10 STORIES</div>
+</header>
+<main class="board" id="board"></main>
+<footer>출처: 각 카드 하단 매체 · 카드를 누르면 원문(또는 인용 출처)으로 이동합니다</footer>
+<script>
+const NEWS = [
+{"size": "hero", "source": "FT (via Reuters·WHTC)", "tag": "규제", "title": "차기 미 하원의장 \"첨단 AI 개발 멈춰야\"", "summary": "하킴 제프리스 차기 미국 하원의장이 파이낸셜타임스 인터뷰에서 안전이 보장될 때까지 첨단 AI 모델 개발을 멈추자고 촉구했습니다. 대상 모델과 기간은 밝히지 않았고 법적 효력도 없지만, 민주당이 곧 의회를 장악하는 만큼 규제 압박이 커질 수 있습니다.", "url": "https://whtc.com/2027/01/01/incoming-us-house-speaker-jeffries-urges-ai-pause-ft-reports/"},
+{"size": "wide", "source": "Bloomberg", "tag": "정책", "title": "중국, 첫 종합 AI법 초안 공개", "summary": "초안은 AI를 사람이 통제하도록 하고, 극단적인 경우 정부가 시스템의 정지나 폐기를 명령할 수 있게 했습니다. 외국의 차별적 AI 규제에 맞대응할 근거도 담았으며, 의견 수렴은 1월 29일까지입니다.", "url": "https://www.bloomberg.com/news/articles/2027-01-01/china-draft-safety-human-control-counter-foreign-curbs-ai-bill-law"},
+{"size": "wide", "source": "Reuters (via Yahoo Finance)", "tag": "경제", "title": "한국 수출 68% 급증, 1973년 이후 최고", "summary": "AI 붐에 힘입어 2026년 한국 수출이 68.2% 늘어난 1조 1900억 달러를 기록했습니다. 12월 반도체 수출은 258.5% 뛴 744억 5000만 달러로 월간 최대였습니다.", "url": "https://finance.yahoo.com/economy/articles/south-korea-exports-post-best-010537434.html"},
+{"source": "WSJ (via News Minimalist)", "tag": "고용", "title": "S&P 500 기업, 지난해 일자리 90만 개 줄어", "summary": "월스트리트저널 분석에서 S&P 500 기업의 11월 말 직원 수는 연초보다 약 90만 명, 5% 넘게 적었습니다. 직원 10만 명이 넘는 대기업은 일자리를 약 6% 줄였습니다.", "url": "https://www.newsminimalist.com/articles/sandp-500-companies-shed-900000-jobs-in-2026-as-office-roles-shrink-2e18ad2d"},
+{"source": "뉴욕주 정부 발표", "tag": "규제", "title": "뉴욕주 AI 안전법 시행, 사고 72시간 내 신고", "summary": "1월 1일부터 대형 AI 개발사는 중대한 안전 사고를 72시간 안에 뉴욕주에 신고해야 합니다. 사망이나 중상 위험이 임박했다면 24시간 안에 알려야 합니다.", "url": "https://www.governor.ny.gov/news/governor-hochul-holds-ai-developers-accountable-new-yorks-nation-leading-raise-act-now-effect"},
+{"source": "Axios (via Stock Analysis)", "tag": "개인정보", "title": "클로드 앱, 두 번째 추적 도구도 제거", "summary": "액시오스 취재로 드러난 클로드 데스크톱 앱의 또 다른 기기 식별 도구를 앤트로픽이 없앴습니다. 앤트로픽은 2년 반 동안 대화 제목을 외부 업체 시프트(Sift)에 잘못 보낸 사실도 인정했습니다.", "url": "https://stockanalysis.com/news/anthropic-claude-second-hidden-tracking-tool/"},
+{"source": "Reuters (via WTVB)", "tag": "보안", "title": "이탈리아 은행 전산업체, 연휴 온라인 중단", "summary": "은행 IT 업체 CSE가 사이버 공격 위험을 피하려고 1월 4일 오전 7시까지 인터넷 서비스를 멈췄습니다. 성탄절 무렵에도 공격을 받았으며, CEO는 공격자가 AI를 썼다고 말했습니다.", "url": "https://wtvbam.com/2026/12/31/italian-banking-it-provider-cse-to-suspend-online-services/"},
+{"source": "NYT (via TechCrunch)", "tag": "과학", "title": "AI가 만든 낯선 수학, 전문가도 놀라", "summary": "오픈AI의 AI 에이전트가 '텐서 기하학'이라는 새 이론을 만들어 리만 가설 증명에 썼다고 뉴욕타임스가 전했습니다. 옥스퍼드대 제임스 메이너드는 \"완전히 낯설어 보인다\"고 했고, 전문가 검증은 아직 끝나지 않았습니다.", "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"},
+{"source": "FT (via The Outpost)", "tag": "기기", "title": "2027년, AI 기기 경쟁 본격화", "summary": "파이낸셜타임스는 오픈AI의 첫 기기와 애플의 스마트 안경이 올해 나올 것으로 내다봤습니다. 오픈AI 제품은 조니 아이브와 함께 만든 화면 없는 스피커로, 2월 말 이전에는 출하되지 않습니다.", "url": "https://theoutpost.ai/news-story/apple-glasses-and-a-screenless-openai-device-lead-a-wave-of-ai-hardware-expected-in-2027-39068/"},
+{"source": "Forbes", "tag": "로봇", "title": "테슬라 새 로봇, 축구하고 소파 옮겨", "summary": "테슬라가 휴머노이드 '옵티머스 3세대'의 첫 영상을 공개했습니다. 원격 조종 없이 스스로 움직였다고 밝혔지만 외부 검증은 없었습니다.", "url": "https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/"}
+];
+const styles = ["cream","lined","dark","", "red","cream","","lined","dark",""];
+const board = document.getElementById("board");
+NEWS.forEach((n,i)=>{
+  const a = document.createElement("a");
+  a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+  a.className = `card ${n.size||""} ${n.size==="hero"?"":styles[i%styles.length]}`;
+  const rot = (Math.sin(i*2.3)*2.2).toFixed(2);
+  a.style.transform = `rotate(${rot}deg)`;
+  a.innerHTML = `<div class="num">${String(i+1).padStart(2,"0")}</div>
+    <div class="src">${n.source}</div><h2>${n.title}</h2><p>${n.summary}</p>
+    <span class="tag">#${n.tag}</span>`;
+  board.appendChild(a);
+});
+</script>
+</body>
+</html>
